@@ -1,7 +1,6 @@
 {
   "name": "Finance Master",
   "short_name": "Finance",
-  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0D1823",

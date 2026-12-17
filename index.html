@@ -1466,6 +1466,17 @@ $('impGo').onclick = () => {
   S = load(); ym = {...START}; save('Figures imported'); renderAll();
   $('impBox').hidden = true;
 };
+/* one-tap link: figures ride in the part of the link after # (never sent to GitHub). Imported once per device. */
+(function(){
+  const m = location.hash.match(/import=(FM1:[A-Za-z0-9+\/=%]+)/); if(!m) return;
+  const code = decodeURIComponent(m[1]);
+  let id = 0; for(let i=0;i<code.length;i++) id = (id*31 + code.charCodeAt(i))|0;
+  try{ if(localStorage.getItem(KEY+'-imported')===String(id)) return; }catch(e){}
+  let d; try{ d = dec(code); }catch(e){ return; }
+  if(!d || !Array.isArray(d.income) || !Array.isArray(d.budgets)) return;
+  try{ localStorage.setItem(KEY, JSON.stringify(d)); localStorage.setItem(KEY+'-imported', String(id)); }catch(e){}
+  S = load(); save('Your figures are loaded'); renderAll();
+})();
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 
